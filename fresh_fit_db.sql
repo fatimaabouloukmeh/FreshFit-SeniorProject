@@ -415,9 +415,10 @@ INSERT INTO `password_reset_token` (`id`, `user_id`, `token`, `expires_at`, `use
 CREATE TABLE `review` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
-  `review_type` enum('general','item','corporate_meal') DEFAULT 'item',
-  `menu_item_id` int(11) NOT NULL,
+  `review_type` enum('general','item','catering','corporate_meal') DEFAULT 'item',
+  `menu_item_id` int(11) DEFAULT NULL,
   `corporate_meal_id` int(11) DEFAULT NULL,
+  `catering_request_id` int(11) DEFAULT NULL,
   `rating` int(11) NOT NULL,
   `comment` text DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
@@ -639,7 +640,8 @@ ALTER TABLE `password_reset_token`
 ALTER TABLE `review`
   ADD PRIMARY KEY (`id`),
   ADD KEY `user_id` (`user_id`),
-  ADD KEY `menu_item_id` (`menu_item_id`);
+  ADD KEY `menu_item_id` (`menu_item_id`),
+  ADD KEY `catering_request_id` (`catering_request_id`);
 
 --
 -- Indexes for table `subscription`
@@ -881,7 +883,8 @@ ALTER TABLE `password_reset_token`
 --
 ALTER TABLE `review`
   ADD CONSTRAINT `review_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `review_ibfk_2` FOREIGN KEY (`menu_item_id`) REFERENCES `menu_item` (`id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `review_ibfk_2` FOREIGN KEY (`menu_item_id`) REFERENCES `menu_item` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `review_ibfk_3` FOREIGN KEY (`catering_request_id`) REFERENCES `catering_request` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `subscription`

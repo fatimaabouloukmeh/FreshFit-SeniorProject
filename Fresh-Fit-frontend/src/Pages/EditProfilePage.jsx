@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Edit, User, Mail, Phone, Leaf, AlertCircle, Save, X } from "lucide-react";
+import { Edit, User, Mail, Phone, Leaf, AlertCircle, Save } from "lucide-react";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import {

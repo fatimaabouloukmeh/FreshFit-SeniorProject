@@ -1,20 +1,10 @@
-require("dotenv").config({ path: require("path").join(__dirname, "..", ".env") });
 const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 const db = require("../config/db");
+const items = require("../data/menuItems");
 
 (async () => {
-  const menuItemsPath = path.resolve(
-    __dirname,
-    "..",
-    "..",
-    "Fresh-Fit-frontend",
-    "src",
-    "Data",
-    "menuItems.js"
-  );
-  const { default: items } = await import("file:///" + menuItemsPath.replace(/\\/g, "/"));
-
-  console.log(`Loaded ${items.length} items from menuItems.js`);
+  console.log(`Loaded ${items.length} items from data/menuItems.js`);
 
   const [cols] = await db.query(
     "SHOW COLUMNS FROM menu_item LIKE 'ingredients'"

@@ -1,4 +1,6 @@
-// Permanent data — to be fetched from backend later.
+// Source of truth for the menu. The frontend never imports this — it fetches
+// the menu from the API. Run `node scripts/seed-menu.js` to (re)load this into
+// the `menu_item` table.
 const menuItems = [
   // ============ BREAKFAST ============
   {
@@ -15,7 +17,7 @@ const menuItems = [
     ingredients: ["Egg Whites", "Spinach", "Mushrooms", "Peppers", "Turkey"],
     dietary_tags: ["High Protein", "Low Carb", "Gluten-Free"],
     allergens: ["Eggs"],
-    image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=900",
+    image: "https://images.unsplash.com/photo-1668283653825-37b80f055b05?w=900",
   },
   {
     id: 2,
@@ -31,7 +33,7 @@ const menuItems = [
     ingredients: ["Greek Yogurt", "Berries", "Granola", "Honey"],
     dietary_tags: ["Vegetarian", "High Protein", "Balanced", "Pescatarian", "Mediterranean"],
     allergens: ["Dairy", "Gluten"],
-    image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900",
+    image: "https://images.unsplash.com/photo-1623052915657-d6e403fd0bd7?w=900",
   },
   {
     id: 3,
@@ -47,7 +49,7 @@ const menuItems = [
     ingredients: ["Banana", "Oat Flour", "Eggs", "Cinnamon"],
     dietary_tags: ["Vegetarian", "Gluten-Free", "Balanced", "Pescatarian", "Low Calorie"],
     allergens: ["Eggs"],
-    image: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=900",
+    image: "https://images.unsplash.com/photo-1623246157877-3e901185826e?w=900",
   },
   {
     id: 4,
@@ -63,7 +65,7 @@ const menuItems = [
     ingredients: ["Oats", "Apple", "Cinnamon", "Honey"],
     dietary_tags: ["Vegetarian", "Balanced", "Pescatarian", "Low Calorie"],
     allergens: ["Gluten"],
-    image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=900",
+    image: "https://images.unsplash.com/photo-1559329607-43c470fd9aac?w=900",
   },
   {
     id: 5,
@@ -79,8 +81,7 @@ const menuItems = [
     ingredients: ["Avocado", "Sourdough", "Cherry Tomato", "Chili", "Lemon"],
     dietary_tags: ["Vegan", "Vegetarian", "Balanced", "Pescatarian", "Mediterranean"],
     allergens: ["Gluten"],
-    image:
-      "https://loremflickr.com/900/600/avocado,toast,sourdough?lock=5",
+    image: "https://images.unsplash.com/photo-1515041761709-f9fc96e04cd3?w=900",
   },
   {
     id: 6,
@@ -96,8 +97,7 @@ const menuItems = [
     ingredients: ["Oats", "Almond Milk", "Chia Seeds", "Berries", "Almonds"],
     dietary_tags: ["Vegan", "Vegetarian", "Pescatarian", "Balanced"],
     allergens: ["Tree Nuts", "Gluten"],
-    image:
-      "https://loremflickr.com/900/600/oatmeal,berries,chia?lock=6",
+    image: "https://images.unsplash.com/photo-1490371475955-4cb3bfc72f71?w=900",
   },
 
   // ============ SALADS ============
@@ -115,7 +115,7 @@ const menuItems = [
     ingredients: ["Beef", "Avocado", "Egg", "Lettuce", "Olive Oil"],
     dietary_tags: ["Keto", "Low Carb", "High Protein"],
     allergens: ["Eggs"],
-    image: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=900",
+    image: "https://images.unsplash.com/photo-1623556299550-e806c0c1f1e8?w=900",
   },
   {
     id: 8,
@@ -131,7 +131,7 @@ const menuItems = [
     ingredients: ["Tuna", "Avocado", "Cucumber", "Greens", "Lemon"],
     dietary_tags: ["Pescatarian", "Low Carb", "High Protein", "Mediterranean"],
     allergens: ["Fish"],
-    image: "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=900",
+    image: "https://images.unsplash.com/photo-1604909052743-94e838986d24?w=900",
   },
   {
     id: 9,
@@ -147,7 +147,7 @@ const menuItems = [
     ingredients: ["Shrimp", "Avocado", "Corn", "Lettuce", "Lime"],
     dietary_tags: ["Pescatarian", "High Protein", "Balanced", "Mediterranean"],
     allergens: ["Shellfish"],
-    image: "https://images.unsplash.com/photo-1559847844-5315695dadae?w=900",
+    image: "https://images.unsplash.com/photo-1722261046975-113154ce11f1?w=900",
   },
   {
     id: 10,
@@ -163,8 +163,7 @@ const menuItems = [
     ingredients: ["Tomato", "Cucumber", "Olives", "Feta", "Olive Oil"],
     dietary_tags: ["Vegetarian", "Low Carb", "Gluten-Free", "Mediterranean", "Pescatarian"],
     allergens: ["Dairy"],
-    image:
-      "https://loremflickr.com/900/600/greek-salad,feta,olives?lock=10",
+    image: "https://images.unsplash.com/photo-1573409157844-6a56035363fc?w=900",
   },
   {
     id: 11,
@@ -180,8 +179,7 @@ const menuItems = [
     ingredients: ["Kale", "Chicken", "Caesar Dressing", "Parmesan", "Chickpeas"],
     dietary_tags: ["High Protein", "Low Carb"],
     allergens: ["Dairy", "Eggs"],
-    image:
-      "https://loremflickr.com/900/600/caesar-salad,chicken,kale?lock=11",
+    image: "https://images.unsplash.com/photo-1512852939750-1305098529bf?w=900",
   },
 
   // ============ MAIN COURSE ============
@@ -231,7 +229,7 @@ const menuItems = [
     ingredients: ["Salmon", "Brown Rice", "Broccoli", "Carrots", "Lemon"],
     dietary_tags: ["Pescatarian", "High Protein", "Balanced", "Mediterranean"],
     allergens: ["Fish"],
-    image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=900",
+    image: "https://images.unsplash.com/photo-1638502182261-7be714a565ce?w=900",
   },
   {
     id: 15,
@@ -247,7 +245,7 @@ const menuItems = [
     ingredients: ["Turkey", "Lettuce", "Carrots", "Cucumber", "Yogurt Sauce"],
     dietary_tags: ["Low Carb", "High Protein", "Gluten-Free"],
     allergens: ["Dairy"],
-    image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=900",
+    image: "https://images.unsplash.com/photo-1676976198608-4f655fb6db99?w=900",
   },
   {
     id: 16,
@@ -301,7 +299,7 @@ const menuItems = [
     ingredients: ["Tofu", "Brown Rice", "Broccoli", "Carrots", "Teriyaki Sauce"],
     dietary_tags: ["Vegan", "Vegetarian", "Balanced", "Pescatarian", "High Protein"],
     allergens: ["Soy", "Gluten"],
-    image: "https://images.unsplash.com/photo-1543353071-10c8ba85a904?w=900",
+    image: "https://images.unsplash.com/photo-1764674963000-0d113663bc0d?w=900",
   },
   {
     id: 19,
@@ -333,7 +331,7 @@ const menuItems = [
     ingredients: ["Chicken", "Zucchini Noodles", "Light Alfredo", "Parsley"],
     dietary_tags: ["Low Carb", "High Protein", "Keto", "Gluten-Free"],
     allergens: ["Dairy"],
-    image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=900",
+    image: "https://images.unsplash.com/photo-1720931782210-4ffd1f836b63?w=900",
   },
   {
     id: 21,
@@ -365,7 +363,7 @@ const menuItems = [
     ingredients: ["Steak", "Cauliflower Rice", "Peppers", "Onions", "Avocado"],
     dietary_tags: ["Keto", "Low Carb", "High Protein", "Gluten-Free"],
     allergens: [],
-    image: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=900",
+    image: "https://images.unsplash.com/photo-1682566509605-b5bb1ef7eac2?w=900",
   },
 
   // ============ SOUPS ============
@@ -399,7 +397,7 @@ const menuItems = [
     ingredients: ["Chicken", "Carrots", "Celery", "Zucchini", "Herbs"],
     dietary_tags: ["High Protein", "Low Carb", "Gluten-Free", "Low Calorie"],
     allergens: [],
-    image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=900",
+    image: "https://images.unsplash.com/photo-1627880872609-f7ddd76616c2?w=900",
   },
   {
     id: 25,
@@ -447,7 +445,7 @@ const menuItems = [
     ingredients: ["Mushrooms", "Greek Yogurt", "Garlic", "Parsley"],
     dietary_tags: ["Vegetarian", "Low Carb", "Pescatarian", "Low Calorie", "Gluten-Free"],
     allergens: ["Dairy"],
-    image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=900",
+    image: "https://images.unsplash.com/photo-1659603851579-17755833517e?w=900",
   },
   {
     id: 28,
@@ -463,8 +461,7 @@ const menuItems = [
     ingredients: ["Black Beans", "Peppers", "Tomato", "Cumin", "Lime"],
     dietary_tags: ["Vegan", "Vegetarian", "Gluten-Free", "Pescatarian"],
     allergens: [],
-    image:
-      "https://loremflickr.com/900/600/black-bean-soup?lock=28",
+    image: "https://images.unsplash.com/photo-1659603606213-cb19636f9f34?w=900",
   },
 
   // ============ DESSERTS ============
@@ -498,7 +495,7 @@ const menuItems = [
     ingredients: ["Chia Seeds", "Almond Milk", "Berries", "Coconut"],
     dietary_tags: ["Vegan", "Vegetarian", "Gluten-Free", "Pescatarian", "Low Calorie"],
     allergens: ["Tree Nuts"],
-    image: "https://images.unsplash.com/photo-1517093157656-b9eccef91cb1?w=900",
+    image: "https://images.unsplash.com/photo-1552528352-59648b345866?w=900",
   },
   {
     id: 31,
@@ -514,7 +511,7 @@ const menuItems = [
     ingredients: ["Peanut Butter", "Dark Chocolate", "Coconut Flour"],
     dietary_tags: ["Keto", "Low Carb", "Gluten-Free", "Vegetarian", "Vegan", "Pescatarian", "Low Calorie"],
     allergens: ["Peanuts"],
-    image: "https://images.unsplash.com/photo-1603532648955-039310d9ed75?w=900",
+    image: "https://images.unsplash.com/photo-1734773487516-078839ea277f?w=900",
   },
   {
     id: 32,
@@ -530,7 +527,7 @@ const menuItems = [
     ingredients: ["Avocado", "Cocoa", "Maple Syrup", "Vanilla"],
     dietary_tags: ["Vegan", "Vegetarian", "Gluten-Free", "Pescatarian", "Low Calorie"],
     allergens: [],
-    image: "https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?w=900",
+    image: "https://images.unsplash.com/photo-1673551494277-92204546b504?w=900",
   },
   {
     id: 33,
@@ -562,7 +559,7 @@ const menuItems = [
     ingredients: ["Lemon", "Almond Flour", "Eggs", "Natural Sweetener"],
     dietary_tags: ["Keto", "Low Carb", "Vegetarian", "Gluten-Free", "Pescatarian", "Low Calorie"],
     allergens: ["Tree Nuts", "Eggs"],
-    image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=900",
+    image: "https://images.unsplash.com/photo-1628878639854-cdd283c9149b?w=900",
   },
 
   // ============ SNACKS ============
@@ -580,25 +577,7 @@ const menuItems = [
     ingredients: ["Almonds", "Walnuts", "Pumpkin Seeds", "Sunflower Seeds"],
     dietary_tags: ["Vegan", "Vegetarian", "Keto", "Low Carb", "Gluten-Free", "Pescatarian", "Low Calorie", "Mediterranean"],
     allergens: ["Tree Nuts"],
-    image:
-      "https://loremflickr.com/900/600/mixed-nuts,seeds?lock=35",
-  },
-  {
-    id: 36,
-    name: "Hummus with Veggie Sticks",
-    section: "Snacks",
-    description:
-      "Creamy chickpea hummus served with carrot, cucumber, and bell pepper sticks.",
-    price: 4.99,
-    calories: 180,
-    protein: 7,
-    carbs: 22,
-    fat: 8,
-    ingredients: ["Chickpeas", "Tahini", "Carrots", "Cucumber", "Bell Pepper"],
-    dietary_tags: ["Vegan", "Vegetarian", "Gluten-Free", "Pescatarian", "Low Calorie", "Mediterranean"],
-    allergens: ["Sesame"],
-    image:
-      "https://loremflickr.com/900/600/hummus,vegetables,dip?lock=36",
+    image: "https://images.unsplash.com/photo-1543158181-1274e5362710?w=900",
   },
   {
     id: 37,
@@ -614,8 +593,7 @@ const menuItems = [
     ingredients: ["Apple", "Almond Butter"],
     dietary_tags: ["Vegan", "Vegetarian", "Gluten-Free", "Balanced", "Pescatarian", "Low Calorie"],
     allergens: ["Tree Nuts"],
-    image:
-      "https://loremflickr.com/900/600/apple,almond-butter,snack?lock=37",
+    image: "https://images.unsplash.com/photo-1642339800118-eb551cfa1434?w=900",
   },
   {
     id: 38,
@@ -631,8 +609,7 @@ const menuItems = [
     ingredients: ["Oats", "Dates", "Peanut Butter", "Cocoa"],
     dietary_tags: ["Vegan", "Vegetarian", "Pescatarian", "Low Calorie"],
     allergens: ["Peanuts", "Gluten"],
-    image:
-      "https://loremflickr.com/900/600/energy-balls,oats,cocoa?lock=38",
+    image: "https://images.unsplash.com/photo-1678554500191-3885a6fbf8c2?w=900",
   },
   {
     id: 39,
@@ -648,7 +625,7 @@ const menuItems = [
     ingredients: ["Edamame", "Sea Salt", "Chili"],
     dietary_tags: ["Vegan", "Vegetarian", "Gluten-Free", "Pescatarian", "Low Calorie", "Low Carb"],
     allergens: ["Soy"],
-    image: "https://loremflickr.com/900/600/edamame,roasted?lock=39",
+    image: "https://images.unsplash.com/photo-1649257171206-37625b1f3b2f?w=900",
   },
   {
     id: 40,
@@ -664,8 +641,7 @@ const menuItems = [
     ingredients: ["Cottage Cheese", "Berries", "Chia Seeds"],
     dietary_tags: ["Vegetarian", "High Protein", "Low Carb", "Pescatarian", "Low Calorie", "Gluten-Free"],
     allergens: ["Dairy"],
-    image:
-      "https://loremflickr.com/900/600/cottage-cheese,berries?lock=40",
+    image: "https://images.unsplash.com/photo-1720356778303-6cdc6d2e95ce?w=900",
   },
 
   // ============ EXTRA BREAKFAST ============
@@ -683,8 +659,7 @@ const menuItems = [
     ingredients: ["Mixed Berries", "Banana", "Granola", "Chia Seeds", "Almond Milk"],
     dietary_tags: ["Vegan", "Vegetarian", "Balanced", "Pescatarian"],
     allergens: ["Tree Nuts", "Gluten"],
-    image:
-      "https://loremflickr.com/900/600/smoothie-bowl,berries,granola?lock=41",
+    image: "https://images.unsplash.com/photo-1627308594190-a057cd4bfac8?w=900",
   },
   {
     id: 42,
@@ -700,8 +675,7 @@ const menuItems = [
     ingredients: ["Oats", "Honey", "Almonds", "Milk", "Seasonal Fruit"],
     dietary_tags: ["Vegetarian", "Balanced", "Pescatarian"],
     allergens: ["Tree Nuts", "Gluten", "Dairy"],
-    image:
-      "https://loremflickr.com/900/600/granola,milk,fruit?lock=42",
+    image: "https://images.unsplash.com/photo-1559951447-af08e6797a0c?w=900",
   },
   {
     id: 43,
@@ -717,8 +691,7 @@ const menuItems = [
     ingredients: ["Eggs", "Spinach", "Mushrooms", "Feta", "Herbs"],
     dietary_tags: ["Vegetarian", "High Protein", "Low Carb", "Gluten-Free", "Pescatarian", "Mediterranean", "Keto"],
     allergens: ["Eggs", "Dairy"],
-    image:
-      "https://loremflickr.com/900/600/frittata,spinach,eggs?lock=43",
+    image: "https://images.unsplash.com/photo-1587900437942-8758241767ef?w=900",
   },
 
   // ============ EXTRA SALADS ============
@@ -736,7 +709,7 @@ const menuItems = [
     ingredients: ["Quinoa", "Parsley", "Tomato", "Cucumber", "Lemon"],
     dietary_tags: ["Vegan", "Vegetarian", "Balanced", "Gluten-Free", "Pescatarian", "Mediterranean"],
     allergens: [],
-    image: "https://loremflickr.com/900/600/tabbouleh,quinoa,parsley?lock=44",
+    image: "https://images.unsplash.com/photo-1754652327512-3a4166c84cce?w=900",
   },
   {
     id: 45,
@@ -752,8 +725,7 @@ const menuItems = [
     ingredients: ["Cabbage", "Carrots", "Edamame", "Sesame", "Ginger"],
     dietary_tags: ["Vegan", "Vegetarian", "Gluten-Free", "Pescatarian"],
     allergens: ["Soy", "Sesame"],
-    image:
-      "https://loremflickr.com/900/600/asian-slaw,cabbage,sesame?lock=45",
+    image: "https://images.unsplash.com/photo-1537784969314-05a37106f68e?w=900",
   },
   {
     id: 46,
@@ -769,8 +741,7 @@ const menuItems = [
     ingredients: ["Beetroot", "Arugula", "Goat Cheese", "Walnuts", "Balsamic"],
     dietary_tags: ["Vegetarian", "Gluten-Free", "Pescatarian", "Mediterranean"],
     allergens: ["Dairy", "Tree Nuts"],
-    image:
-      "https://loremflickr.com/900/600/beetroot,goat-cheese,arugula?lock=46",
+    image: "https://images.unsplash.com/photo-1761305155084-7c4555b2d8b5?w=900",
   },
 
   // ============ EXTRA SOUPS ============
@@ -788,8 +759,7 @@ const menuItems = [
     ingredients: ["Sweet Potato", "Red Lentils", "Ginger", "Cumin", "Coconut Milk"],
     dietary_tags: ["Vegan", "Vegetarian", "Gluten-Free", "Pescatarian"],
     allergens: ["Tree Nuts"],
-    image:
-      "https://loremflickr.com/900/600/sweet-potato,lentil,soup?lock=47",
+    image: "https://images.unsplash.com/photo-1510431198580-7727c9fa1e3a?w=900",
   },
   {
     id: 48,
@@ -805,8 +775,7 @@ const menuItems = [
     ingredients: ["Cauliflower", "Garlic", "Thyme", "Olive Oil"],
     dietary_tags: ["Vegan", "Vegetarian", "Low Carb", "Gluten-Free", "Pescatarian", "Low Calorie", "Mediterranean"],
     allergens: [],
-    image:
-      "https://loremflickr.com/900/600/cauliflower-soup,garlic?lock=48",
+    image: "https://images.unsplash.com/photo-1578859318509-62790b079366?w=900",
   },
   {
     id: 49,
@@ -822,7 +791,7 @@ const menuItems = [
     ingredients: ["Miso", "Tofu", "Seaweed", "Green Onion"],
     dietary_tags: ["Vegan", "Vegetarian", "Low Carb", "Pescatarian", "Low Calorie"],
     allergens: ["Soy"],
-    image: "https://loremflickr.com/900/600/miso-soup,tofu,seaweed?lock=49",
+    image: "https://images.unsplash.com/photo-1680137248903-7af5d51a3350?w=900",
   },
 
   // ============ EXTRA DESSERTS ============
@@ -840,8 +809,7 @@ const menuItems = [
     ingredients: ["Greek Yogurt", "Berries", "Honey"],
     dietary_tags: ["Vegetarian", "Gluten-Free", "Pescatarian", "Low Calorie"],
     allergens: ["Dairy"],
-    image:
-      "https://loremflickr.com/900/600/frozen-yogurt,berries?lock=50",
+    image: "https://images.unsplash.com/photo-1723491922263-190acbde53d9?w=900",
   },
   {
     id: 51,
@@ -857,8 +825,7 @@ const menuItems = [
     ingredients: ["Dates", "Almonds", "Coconut", "Cocoa"],
     dietary_tags: ["Vegan", "Vegetarian", "Gluten-Free", "Pescatarian", "Low Calorie"],
     allergens: ["Tree Nuts"],
-    image:
-      "https://loremflickr.com/900/600/date-truffles,coconut?lock=51",
+    image: "https://images.unsplash.com/photo-1596723455658-72ebb0d12edd?w=900",
   },
   {
     id: 52,
@@ -874,8 +841,7 @@ const menuItems = [
     ingredients: ["Pistachios", "Oats", "Almond Butter", "Dark Chocolate"],
     dietary_tags: ["Vegan", "Vegetarian", "Pescatarian", "Low Calorie"],
     allergens: ["Tree Nuts", "Gluten"],
-    image:
-      "https://loremflickr.com/900/600/pistachio-bar,oats,chocolate?lock=52",
+    image: "https://images.unsplash.com/photo-1633360821154-1935fb5671e6?w=900",
   },
 
   // ============ EXTRA SNACKS ============
@@ -893,8 +859,7 @@ const menuItems = [
     ingredients: ["Rice Cakes", "Avocado", "Lemon", "Chili"],
     dietary_tags: ["Vegan", "Vegetarian", "Gluten-Free", "Pescatarian", "Low Calorie"],
     allergens: [],
-    image:
-      "https://loremflickr.com/900/600/rice-cake,avocado?lock=53",
+    image: "https://images.unsplash.com/photo-1767876728081-446db5577f72?w=900",
   },
   {
     id: 54,
@@ -910,8 +875,7 @@ const menuItems = [
     ingredients: ["Greek Yogurt", "Almonds", "Oats", "Honey"],
     dietary_tags: ["Vegetarian", "Balanced", "Pescatarian", "Low Calorie", "Mediterranean"],
     allergens: ["Dairy", "Tree Nuts", "Gluten"],
-    image:
-      "https://loremflickr.com/900/600/greek-yogurt,almonds,granola?lock=54",
+    image: "https://images.unsplash.com/photo-1567769541495-338ee7203e3c?w=900",
   },
   {
     id: 55,
@@ -927,8 +891,7 @@ const menuItems = [
     ingredients: ["Lean Beef", "Sea Salt", "Pepper", "Herbs"],
     dietary_tags: ["Low Carb", "High Protein", "Gluten-Free", "Paleo", "Low Calorie"],
     allergens: [],
-    image:
-      "https://loremflickr.com/900/600/beef-jerky?lock=55",
+    image: "https://images.unsplash.com/photo-1681711092928-859bddd5548b?w=900",
   },
 
   // ============ NEW: GAP-FILLERS ============
@@ -946,8 +909,7 @@ const menuItems = [
     ingredients: ["Bacon", "Eggs", "Avocado", "Spinach", "Butter"],
     dietary_tags: ["Keto", "Low Carb", "High Protein", "Gluten-Free"],
     allergens: ["Eggs", "Dairy"],
-    image:
-      "https://loremflickr.com/900/600/bacon,eggs,avocado?lock=56",
+    image: "https://images.unsplash.com/photo-1608475861994-cf7af0f0c1be?w=900",
   },
   {
     id: 57,
@@ -963,8 +925,7 @@ const menuItems = [
     ingredients: ["Egg Whites", "Cherry Tomato", "Cucumber", "Olives", "Feta", "Olive Oil"],
     dietary_tags: ["Vegetarian", "Pescatarian", "Mediterranean", "Low Carb", "Gluten-Free", "Low Calorie", "High Protein", "Keto"],
     allergens: ["Eggs", "Dairy"],
-    image:
-      "https://loremflickr.com/900/600/egg-whites,feta,olives?lock=57",
+    image: "https://images.unsplash.com/photo-1584974341893-3733f225430f?w=900",
   },
   {
     id: 58,
@@ -980,8 +941,7 @@ const menuItems = [
     ingredients: ["Avocado", "Coconut Milk", "Almond Butter", "Cocoa", "Vanilla"],
     dietary_tags: ["Vegan", "Vegetarian", "Pescatarian", "Keto", "Low Carb", "Gluten-Free"],
     allergens: ["Tree Nuts"],
-    image:
-      "https://loremflickr.com/900/600/smoothie,avocado,coconut?lock=58",
+    image: "https://images.unsplash.com/photo-1687117792196-b19360597d67?w=900",
   },
   {
     id: 59,
@@ -997,8 +957,7 @@ const menuItems = [
     ingredients: ["Tuna", "Avocado", "Sesame Oil", "Lime", "Sriracha"],
     dietary_tags: ["Pescatarian", "Keto", "Low Carb", "High Protein", "Gluten-Free", "Low Calorie"],
     allergens: ["Fish", "Sesame"],
-    image:
-      "https://loremflickr.com/900/600/tuna-tartare,avocado?lock=59",
+    image: "https://images.unsplash.com/photo-1597958792579-bd3517df6399?w=900",
   },
   {
     id: 60,
@@ -1014,8 +973,7 @@ const menuItems = [
     ingredients: ["Sea Bass", "Asparagus", "Olive Oil", "Lemon", "Herbs"],
     dietary_tags: ["Pescatarian", "High Protein", "Low Carb", "Gluten-Free", "Mediterranean", "Keto"],
     allergens: ["Fish"],
-    image:
-      "https://loremflickr.com/900/600/sea-bass,grilled,asparagus?lock=60",
+    image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=900",
   },
   {
     id: 61,
@@ -1031,8 +989,7 @@ const menuItems = [
     ingredients: ["Bell Peppers", "Quinoa", "Feta", "Tomato", "Pine Nuts", "Olive Oil"],
     dietary_tags: ["Vegetarian", "Pescatarian", "Mediterranean", "Gluten-Free", "Balanced"],
     allergens: ["Dairy", "Tree Nuts"],
-    image:
-      "https://loremflickr.com/900/600/stuffed-peppers,quinoa?lock=61",
+    image: "https://images.unsplash.com/photo-1596464716059-f81da526557b?w=900",
   },
   {
     id: 62,
@@ -1048,8 +1005,7 @@ const menuItems = [
     ingredients: ["Chicken", "Tzatziki", "Cucumber", "Tomato", "Feta", "Olive Oil"],
     dietary_tags: ["High Protein", "Mediterranean", "Gluten-Free", "Low Carb"],
     allergens: ["Dairy"],
-    image:
-      "https://loremflickr.com/900/600/chicken-souvlaki,tzatziki?lock=62",
+    image: "https://images.unsplash.com/photo-1777891257551-bd5ecdb71c7e?w=900",
   },
   {
     id: 63,
@@ -1065,8 +1021,7 @@ const menuItems = [
     ingredients: ["Cauliflower", "Cream", "Butter", "Garlic", "Parmesan"],
     dietary_tags: ["Keto", "Low Carb", "Vegetarian", "Pescatarian", "Gluten-Free", "Low Calorie"],
     allergens: ["Dairy"],
-    image:
-      "https://loremflickr.com/900/600/cauliflower-soup,cream,keto?lock=63",
+    image: "https://images.unsplash.com/photo-1612292699631-65af4d4a0be9?w=900",
   },
   {
     id: 64,
@@ -1082,8 +1037,7 @@ const menuItems = [
     ingredients: ["Almond Butter", "Plant Protein", "Dark Chocolate", "Coconut", "Chia Seeds"],
     dietary_tags: ["Vegan", "Vegetarian", "Pescatarian", "Gluten-Free", "Low Calorie", "Low Carb", "Keto"],
     allergens: ["Tree Nuts"],
-    image:
-      "https://loremflickr.com/900/600/protein-bites,almond,chocolate?lock=64",
+    image: "https://images.unsplash.com/photo-1678554427018-3d8beeeaf08b?w=900",
   },
   {
     id: 65,
@@ -1099,9 +1053,8 @@ const menuItems = [
     ingredients: ["Kalamata Olives", "Feta", "Cucumber", "Cherry Tomato", "Olive Oil"],
     dietary_tags: ["Vegetarian", "Pescatarian", "Mediterranean", "Gluten-Free", "Low Carb", "Low Calorie", "Keto"],
     allergens: ["Dairy"],
-    image:
-      "https://loremflickr.com/900/600/olives,feta,mezze?lock=65",
+    image: "https://images.unsplash.com/photo-1749819400297-3f34695154a9?w=900",
   },
 ];
 
-export default menuItems;
+module.exports = menuItems;

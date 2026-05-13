@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   CalendarDays,
@@ -11,6 +11,8 @@ import {
   ChevronUp,
   ChefHat,
   Clock,
+  Star,
+  Trash2,
 } from "lucide-react";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
@@ -18,6 +20,9 @@ import {
   apiGetMyCateringRequests,
   apiCancelCateringRequest,
   apiGetCateringHistory,
+  apiGetCateringReviews,
+  apiAddCateringReview,
+  apiDeleteReview,
   isAuthed,
 } from "../api";
 
@@ -372,7 +377,213 @@ function RequestCard({ request, onChanged }) {
           )}
         </div>
       )}
+      {(status === "approved" || status === "completed") && (
+        <CateringReviewPanel cateringRequestId={request.id} />
+      )}
     </article>
+  );
+}
+
+function CateringReviewPanel({ cateringRequestId }) {
+  const [open, setOpen] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [myReview, setMyReview] = useState(null);
+  const [editing, setEditing] = useState(false);
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+
+  const loadReview = async () => {
+    try {
+      const list = await apiGetCateringReviews(cateringRequestId);
+      const mine = Array.isArray(list) && list.length ? list[0] : null;
+      setMyReview(mine);
+      if (mine) {
+        setRating(mine.rating);
+        setComment(mine.comment || "");
+      }
+      setErr("");
+    } catch (e) {
+      setErr(e.message);
+    } finally {
+      setLoaded(true);
+    }
+  };
+
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    if (next && !loaded) loadReview();
+  };
+
+  const submit = async () => {
+    setBusy(true);
+    setErr("");
+    try {
+      await apiAddCateringReview(cateringRequestId, rating, comment.trim());
+      await loadReview();
+      setEditing(false);
+    } catch (e) {
+      setErr(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const remove = async () => {
+    if (!myReview) return;
+    setBusy(true);
+    setErr("");
+    try {
+      await apiDeleteReview(myReview.id);
+      setMyReview(null);
+      setRating(5);
+      setComment("");
+      setEditing(false);
+    } catch (e) {
+      setErr(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const showForm = !myReview || editing;
+
+  return (
+    <div className="mt-5">
+      <button
+        onClick={toggle}
+        className="inline-flex items-center gap-2 text-sm font-bold text-emerald-600 transition hover:text-emerald-700"
+      >
+        <Star
+          size={16}
+          className={myReview ? "fill-yellow-400 text-yellow-400" : ""}
+        />
+        {open ? "Hide review" : myReview ? "Your review" : "Leave a review"}
+      </button>
+
+      {open && (
+        <div className="mt-4 rounded-2xl bg-emerald-50 p-5 ring-1 ring-emerald-100">
+          {!loaded ? (
+            <p className="text-sm text-slate-500">Loading...</p>
+          ) : showForm ? (
+            <>
+              <p className="text-sm font-bold text-slate-700">
+                {myReview
+                  ? "Edit your review"
+                  : "How was your catering experience?"}
+              </p>
+
+              <div className="mt-3 flex items-center gap-2">
+                <span className="text-sm font-medium text-slate-600">
+                  Rating:
+                </span>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setRating(n)}
+                    aria-label={`${n} star${n === 1 ? "" : "s"}`}
+                  >
+                    <Star
+                      size={22}
+                      className={
+                        n <= rating
+                          ? "fill-yellow-400 text-yellow-400"
+                          : "text-slate-300"
+                      }
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <textarea
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
+                rows={3}
+                placeholder="Share your reaction and any comments (optional)"
+                className="mt-4 w-full resize-none rounded-xl border border-emerald-200 bg-white px-4 py-3 text-base outline-none focus:border-emerald-400"
+              />
+
+              {err && (
+                <p className="mt-3 text-sm font-bold text-rose-600">{err}</p>
+              )}
+
+              <div className="mt-4 flex flex-wrap gap-3">
+                <button
+                  onClick={submit}
+                  disabled={busy}
+                  className="rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-black text-white transition hover:bg-emerald-700 disabled:opacity-60"
+                >
+                  {busy
+                    ? "Saving..."
+                    : myReview
+                    ? "Update review"
+                    : "Submit review"}
+                </button>
+                {myReview && (
+                  <button
+                    onClick={() => {
+                      setEditing(false);
+                      setRating(myReview.rating);
+                      setComment(myReview.comment || "");
+                      setErr("");
+                    }}
+                    className="rounded-full bg-white px-5 py-2.5 text-sm font-black text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50"
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex items-center gap-1">
+                {Array.from({ length: myReview.rating }).map((_, i) => (
+                  <Star
+                    key={`f${i}`}
+                    size={18}
+                    className="fill-yellow-400 text-yellow-400"
+                  />
+                ))}
+                {Array.from({ length: 5 - myReview.rating }).map((_, i) => (
+                  <Star key={`e${i}`} size={18} className="text-slate-300" />
+                ))}
+              </div>
+
+              {myReview.comment && (
+                <p className="mt-3 text-base font-medium text-slate-600">
+                  "{myReview.comment}"
+                </p>
+              )}
+
+              {err && (
+                <p className="mt-3 text-sm font-bold text-rose-600">{err}</p>
+              )}
+
+              <div className="mt-4 flex flex-wrap gap-3">
+                <button
+                  onClick={() => setEditing(true)}
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-black text-emerald-600 ring-1 ring-emerald-200 transition hover:bg-emerald-50"
+                >
+                  <Pencil size={15} />
+                  Edit
+                </button>
+                <button
+                  onClick={remove}
+                  disabled={busy}
+                  className="inline-flex items-center gap-2 rounded-full bg-rose-50 px-5 py-2.5 text-sm font-black text-rose-600 ring-1 ring-rose-200 transition hover:bg-rose-100 disabled:opacity-60"
+                >
+                  <Trash2 size={15} />
+                  Remove
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 

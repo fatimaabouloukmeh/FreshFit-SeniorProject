@@ -1,4 +1,5 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Building2,
   CheckCircle,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
+import { apiAddCorporateReview, isAuthed } from "../api";
 
 export default function CorporateMealsPage() {
   const requestRef = useRef(null);
@@ -396,6 +398,8 @@ export default function CorporateMealsPage() {
         </div>
       </section>
 
+      <CorporateFeedback />
+
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-[1240px]">
           <h2 className="text-center text-5xl font-black tracking-[-0.04em]">
@@ -571,5 +575,122 @@ export default function CorporateMealsPage() {
 
       <Footer />
     </main>
+  );
+}
+
+function CorporateFeedback() {
+  const navigate = useNavigate();
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [err, setErr] = useState("");
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setErr("");
+    try {
+      await apiAddCorporateReview(rating, comment.trim());
+      setDone(true);
+      setComment("");
+      setRating(5);
+    } catch (e2) {
+      setErr(e2.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="px-6 pb-20">
+      <div className="mx-auto max-w-[760px] rounded-[28px] bg-white p-10 shadow-sm ring-1 ring-slate-200">
+        <div className="text-center">
+          <span className="inline-block rounded-full bg-emerald-50 px-5 py-2 text-lg font-black text-emerald-600">
+            Your Feedback
+          </span>
+          <h2 className="mt-6 text-3xl font-black tracking-[-0.04em]">
+            Share Your Reaction
+          </h2>
+          <p className="mt-3 text-lg font-medium text-slate-500">
+            Tried our corporate meal program? Tell us how it went.
+          </p>
+        </div>
+
+        {!isAuthed() ? (
+          <div className="mt-8 rounded-2xl bg-slate-50 px-6 py-8 text-center">
+            <p className="text-lg font-medium text-slate-600">
+              Please{" "}
+              <button
+                onClick={() => navigate("/login")}
+                className="font-black text-emerald-600 underline"
+              >
+                log in
+              </button>{" "}
+              to leave feedback.
+            </p>
+          </div>
+        ) : done ? (
+          <div className="mt-8 rounded-2xl bg-emerald-50 px-6 py-8 text-center text-emerald-700">
+            <CheckCircle size={40} className="mx-auto" />
+            <p className="mt-4 text-lg font-black">Thanks for your feedback!</p>
+            <button
+              onClick={() => setDone(false)}
+              className="mt-5 rounded-full bg-white px-6 py-2.5 text-sm font-black text-emerald-600 ring-1 ring-emerald-200 transition hover:bg-emerald-100"
+            >
+              Leave another
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="mt-8">
+            <div className="flex items-center justify-center gap-2">
+              <span className="text-lg font-medium text-slate-600">Rating:</span>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setRating(n)}
+                  aria-label={`${n} star${n === 1 ? "" : "s"}`}
+                >
+                  <Star
+                    size={28}
+                    className={
+                      n <= rating
+                        ? "fill-yellow-400 text-yellow-400"
+                        : "text-slate-300"
+                    }
+                  />
+                </button>
+              ))}
+            </div>
+
+            <textarea
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              rows={4}
+              placeholder="What did you think of the corporate meal experience? (optional)"
+              className="mt-6 w-full resize-none rounded-2xl border border-slate-200 px-5 py-4 text-lg outline-none focus:border-emerald-500"
+            />
+
+            {err && (
+              <p className="mt-4 text-center text-sm font-bold text-rose-600">
+                {err}
+              </p>
+            )}
+
+            <div className="mt-6 text-center">
+              <button
+                type="submit"
+                disabled={busy}
+                className="inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-cyan-400 px-10 py-4 text-lg font-black text-white transition hover:scale-105 disabled:opacity-60"
+              >
+                <Star size={20} />
+                {busy ? "Submitting..." : "Submit Feedback"}
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </section>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Star, Gift, Trophy, Sparkles, Ticket } from "lucide-react";
 import Navbar from "../Components/Navbar";

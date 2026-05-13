@@ -1,45 +1,16 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import { getMenu, getPersonalizedMenu, isAuthed } from "../api";
 
 const SECTIONS = [
-  {
-    key: "Breakfast",
-    title: "Breakfast",
-    cover:
-      "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=900",
-  },
-  {
-    key: "Salads",
-    title: "Salads",
-    cover:
-      "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=900"
-  },
-  {
-    key: "Main Course",
-    title: "Main Course",
-    cover:
-      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900",
-  },
-  {
-    key: "Soups",
-    title: "Soups",
-    cover:
-      "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=900",
-  },
-  {
-    key: "Desserts",
-    title: "Desserts",
-    cover:
-      "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=900",
-  },
-  {
-    key: "Snacks",
-    title: "Snacks",
-    cover: "https://placehold.co/900x900/047857/ffffff?text=Snacks",
-  },
+  { key: "Breakfast", title: "Breakfast" },
+  { key: "Salads", title: "Salads" },
+  { key: "Main Course", title: "Main Course" },
+  { key: "Soups", title: "Soups" },
+  { key: "Desserts", title: "Desserts" },
+  { key: "Snacks", title: "Snacks" },
 ];
 
 export default function MenuPage() {
@@ -118,13 +89,7 @@ export default function MenuPage() {
                 onClick={() => goToSection(s.key)}
                 className="group relative aspect-square overflow-hidden rounded-3xl shadow-[0_18px_45px_rgba(15,23,42,0.10)] ring-1 ring-slate-200/70 transition hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(15,23,42,0.18)]"
               >
-                <img
-                  src={s.cover}
-                  alt={s.title}
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-b from-emerald-700/55 via-emerald-800/65 to-emerald-900/90" />
+                <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-900 transition duration-700 group-hover:from-emerald-600 group-hover:via-emerald-800 group-hover:to-emerald-950" />
 
                 <div className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center text-white">
                   <span className="text-[11px] font-black uppercase tracking-[0.3em] text-white/70">

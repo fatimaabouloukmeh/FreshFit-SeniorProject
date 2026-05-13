@@ -2,14 +2,14 @@
 
 A full-stack healthy-meal ordering and subscription web app built as a senior project.
 
-Customers can browse a 65-item menu filtered by allergies and diet style, place orders, manage favorites and loyalty points, request event catering, and subscribe to weekly or monthly meal plans with per-day customization.
+Customers can browse a 64-item menu filtered by allergies and diet style, place orders, manage favorites and loyalty points, request event catering, and subscribe to weekly or monthly meal plans with per-day customization.
 
 ## Features
 
 - **Personalized menu** — items filtered by user allergies and chosen diet style (Keto, Vegan, Vegetarian, High Protein, Low Calorie, Balanced, Pescatarian, Gluten-Free, Low Carb, Mediterranean).
 - **Authentication** — JWT login/signup with bcrypt-hashed passwords and a working forgot-password flow (Mailtrap SMTP).
 - **Cart, checkout, and order tracking** with status timeline.
-- **Favorites and reviews** per menu item.
+- **Favorites and reviews** — rate (1–5) and comment on menu items, on a catering request (once approved/completed), and leave feedback on the corporate-meals program.
 - **Coupons and loyalty points** redeemable at checkout.
 - **Event catering** — submit, edit, and cancel requests; full request history with status timeline.
 - **Subscriptions** — weekly (7 days × 5 items + 1 dessert) or monthly (28 days × 5 items + 4 desserts) plans. Choose every meal manually or let the system auto-fill. One active subscription at a time. Edit items or cancel any time.
@@ -24,9 +24,10 @@ Customers can browse a 65-item menu filtered by allergies and diet style, place 
 ## Project Structure
 
 ```
-Fresh-Fit-frontend/    React + Vite frontend (port 5173)
-freshfit-backend/      Express API (port 5000)
-fresh_fit_db.sql       phpMyAdmin export — full schema and seed data
+Fresh-Fit-frontend/         React + Vite frontend (port 5173) — pure API client
+freshfit-backend/           Express API (port 5000)
+freshfit-backend/data/menuItems.js   menu source of truth (re-seeded via scripts/seed-menu.js)
+fresh_fit_db.sql            phpMyAdmin export — full schema and seed data
 ```
 
 ## Setup
@@ -55,7 +56,8 @@ npm run dev
 Runs on http://localhost:5173.
 
 ### 4. Seed the menu (optional — already in the SQL dump)
-If you cleared `menu_item` and want to re-seed from the JS source of truth:
+The menu's source of truth is [`freshfit-backend/data/menuItems.js`](freshfit-backend/data/menuItems.js).
+If you cleared `menu_item` (or edited that file) and want to re-seed it:
 ```bash
 cd freshfit-backend
 node scripts/seed-menu.js

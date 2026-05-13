@@ -41,7 +41,7 @@ const request = async (path, { method = "GET", body, auth = false } = {}) => {
       headers,
       body: body ? JSON.stringify(body) : undefined,
     });
-  } catch (networkErr) {
+  } catch {
     throw new Error(
       "Cannot reach the server. Make sure the backend is running on port 5000."
     );
@@ -238,11 +238,30 @@ export const apiAddReview = (menu_item_id, rating, comment) =>
   request("/review", {
     method: "POST",
     auth: true,
-    body: { menu_item_id, rating, comment },
+    body: { review_type: "item", menu_item_id, rating, comment },
   });
 
 export const apiDeleteReview = (id) =>
   request(`/review/${id}`, { method: "DELETE", auth: true });
+
+// Catering-request reviews (one per request per user; re-submitting updates it).
+export const apiGetCateringReviews = (catering_request_id) =>
+  request(`/review/catering/${catering_request_id}`, { auth: true });
+
+export const apiAddCateringReview = (catering_request_id, rating, comment) =>
+  request("/review", {
+    method: "POST",
+    auth: true,
+    body: { review_type: "catering", catering_request_id, rating, comment },
+  });
+
+// Standalone feedback about the corporate-meals program.
+export const apiAddCorporateReview = (rating, comment) =>
+  request("/review", {
+    method: "POST",
+    auth: true,
+    body: { review_type: "corporate_meal", rating, comment },
+  });
 
 // ---------- SUBSCRIPTIONS ----------
 export const apiCreateSubscription = (payload) =>

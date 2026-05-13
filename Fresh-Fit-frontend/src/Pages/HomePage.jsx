@@ -1,8 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import React from "react";
 import { Leaf, Zap, Heart, Star, ArrowRight } from "lucide-react";
 import Footer from "../Components/Footer";
-import  Menu from "../Pages/MenuPage";
 
 
 

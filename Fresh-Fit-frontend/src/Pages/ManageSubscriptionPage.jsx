@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   CalendarDays,
@@ -457,7 +457,7 @@ function ViewMode({ days, itemsByDay, desserts }) {
               🍰 Desserts
             </p>
             <ul className="mt-2 space-y-1">
-              {desserts.map((d, i) => (
+              {desserts.map((d) => (
                 <li key={d.subscription_item_id} className="text-sm font-bold text-emerald-800">
                   Week {Math.ceil((d.day_index || 7) / 7)}: {d.item_name}
                 </li>

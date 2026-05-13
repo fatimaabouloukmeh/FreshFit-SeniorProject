@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Check, Leaf, Sparkles, Hand, ArrowLeft, AlertCircle } from "lucide-react";
 import Navbar from "../Components/Navbar";
@@ -526,7 +526,7 @@ function ItemsStep({
   );
 }
 
-function DayCard({ day, plan, picks, setPick, itemsBySection }) {
+function DayCard({ day, picks, setPick, itemsBySection }) {
   const dayLabel = `Day ${day} (${DAY_NAMES[(day - 1) % 7]})`;
   return (
     <div className="rounded-[24px] bg-white p-6 shadow-sm ring-1 ring-slate-200">
