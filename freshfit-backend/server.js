@@ -17,9 +17,25 @@ const loyaltyRoutes = require("./routes/loyalty");
 
 const app = express();
 
+// FRONTEND_URL can be a single origin or a comma-separated list. Defaults
+// cover local Vite (5173) and the deployed Vercel frontend so the API is
+// usable without per-environment Render config.
+const allowedOrigins = (
+  process.env.FRONTEND_URL ||
+  "http://localhost:5173,https://fresh-fit-frontend.vercel.app"
+)
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: (origin, cb) => {
+      // No origin = same-origin / curl / server-to-server — allow.
+      if (!origin) return cb(null, true);
+      if (allowedOrigins.includes(origin)) return cb(null, true);
+      return cb(new Error(`CORS: origin ${origin} not allowed`), false);
+    },
     credentials: true,
   })
 );
