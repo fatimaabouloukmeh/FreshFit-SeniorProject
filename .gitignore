@@ -31,5 +31,8 @@ Thumbs.db
 .claude/
 memory/
 
+# Local archives / backups (e.g. project zips) — never commit
+*.zip
+
 # Misc
 *.local
