@@ -14,18 +14,21 @@ import {
   CalendarDays,
   HandPlatter,
   Star,
+  Shield,
 } from "lucide-react";
-import { apiGetCart, clearAuth, isAuthed } from "../api";
+import { apiGetCart, clearAuth, getCurrentUser, isAuthed } from "../api";
 
 export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const [profileOpen, setProfileOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+  const currentUser = getCurrentUser();
+  const isAdmin = currentUser?.role === "admin";
 
   useEffect(() => {
     const readCart = async () => {
-      if (!isAuthed()) {
+      if (!isAuthed() || isAdmin) {
         setCartCount(0);
         return;
       }
@@ -41,7 +44,7 @@ export default function Navbar() {
     return () => {
       window.removeEventListener("cartUpdated", readCart);
     };
-  }, []);
+  }, [isAdmin]);
 
   const navLinks = [
     { label: "Menu", path: "/menu", icon: <Utensils size={18} /> },
@@ -61,6 +64,51 @@ export default function Navbar() {
 
   const isActive = (path) => location.pathname === path;
 
+  const handleLogout = () => {
+    clearAuth();
+    setProfileOpen(false);
+    window.dispatchEvent(new Event("cartUpdated"));
+    navigate("/login");
+  };
+
+  /* -------- Admin-only navbar -------- */
+  if (isAdmin) {
+    return (
+      <nav className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white px-6 py-4 shadow-sm dark:border-gray-800 dark:bg-[#0f1a14]">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between">
+          <button
+            onClick={() => navigate("/admin")}
+            className="flex items-center gap-3 text-xl font-bold text-emerald-600"
+          >
+            Fresh&Fit
+            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700 ring-1 ring-emerald-200">
+              Admin
+            </span>
+          </button>
+
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => navigate("/admin")}
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-700 to-cyan-500 px-3 py-1.5 text-xs font-bold text-white shadow ring-1 ring-emerald-600/30 transition hover:opacity-90"
+              title="Admin Panel"
+            >
+              <Shield size={14} />
+              Admin Panel
+            </button>
+            <button
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+            >
+              <LogOut size={14} />
+              Logout
+            </button>
+          </div>
+        </div>
+      </nav>
+    );
+  }
+
+  /* -------- Customer navbar -------- */
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white px-6 py-4 shadow-sm dark:border-gray-800 dark:bg-[#0f1a14]">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between">
@@ -153,12 +201,7 @@ export default function Navbar() {
                   <Gift size={18} /> Loyalty
                 </button>
                 <button
-                  onClick={() => {
-                    clearAuth();
-                    setProfileOpen(false);
-                    window.dispatchEvent(new Event("cartUpdated"));
-                    navigate("/login");
-                  }}
+                  onClick={handleLogout}
                   className="flex w-full items-center gap-3 px-4 py-3 text-red-500 hover:bg-gray-100"
                 >
                   <LogOut size={18} /> Logout

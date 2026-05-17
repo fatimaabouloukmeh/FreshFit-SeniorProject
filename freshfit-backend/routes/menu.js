@@ -4,10 +4,11 @@ const verifyToken = require("../middleware/auth");
 
 const router = express.Router();
 
-// ALL MENU
+// ALL MENU — cached for 5 minutes; the menu changes rarely.
 router.get("/", async (req, res) => {
   try {
     const [items] = await db.query("SELECT *, category AS section FROM menu_item WHERE is_available = 1");
+    res.set("Cache-Control", "public, max-age=300");
     res.json(items);
   } catch (err) {
     console.error("Menu error:", err);

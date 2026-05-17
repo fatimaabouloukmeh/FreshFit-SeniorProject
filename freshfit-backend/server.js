@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const compression = require("compression");
 
 const authRoutes = require("./routes/auth");
 const menuRoutes = require("./routes/menu");
@@ -14,6 +15,7 @@ const couponRoutes = require("./routes/coupon");
 const subscriptionRoutes = require("./routes/subscription");
 const cateringRoutes = require("./routes/catering");
 const loyaltyRoutes = require("./routes/loyalty");
+const adminRoutes = require("./routes/admin");
 
 const app = express();
 
@@ -38,11 +40,26 @@ app.use(
       // No origin = same-origin / curl / server-to-server — allow.
       if (!origin) return cb(null, true);
       if (allowedOrigins.includes(origin)) return cb(null, true);
+      // Allow any localhost / 127.0.0.1 port for dev (Vite often falls
+      // through to 5174, 5175 etc when 5173 is taken).
+      if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+        return cb(null, true);
+      }
       return cb(new Error(`CORS: origin ${origin} not allowed`), false);
     },
     credentials: true,
   })
 );
+
+// gzip every response — meaningful win on JSON listings.
+app.use(compression());
+
+// Hint clients/proxies to reuse the TCP connection.
+app.use((req, res, next) => {
+  res.set("Connection", "keep-alive");
+  next();
+});
+
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -62,6 +79,7 @@ app.use("/api/coupon", couponRoutes);
 app.use("/api/catering", cateringRoutes);
 app.use("/api/subscriptions", subscriptionRoutes);
 app.use("/api/loyalty", loyaltyRoutes);
+app.use("/api/admin", adminRoutes);
 
 const PORT = process.env.PORT || 5000;
 

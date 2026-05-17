@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const db = require("../config/db");
 const verifyToken = require("../middleware/auth");
+const isAdmin = require("../middleware/isAdmin");
 const nodemailer = require("nodemailer");
 
 /* =======================
@@ -270,7 +271,7 @@ router.get("/:user_id", verifyToken, async (req, res) => {
 /* =======================
    UPDATE ORDER STATUS
 ======================= */
-router.put("/status", verifyToken, async (req, res) => {
+router.put("/status", verifyToken, isAdmin, async (req, res) => {
   const { order_id, status } = req.body;
 
   const allowedStatus = [

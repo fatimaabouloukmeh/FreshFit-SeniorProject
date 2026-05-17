@@ -19,7 +19,7 @@ export default function LoginPage() {
     try {
       const res = await login({ email: email.trim(), password });
       setAuth(res.token, res.user);
-      navigate("/menu");
+      navigate(res.user?.role === "admin" ? "/admin" : "/menu");
     } catch (err) {
       setError(err.message || "Login failed");
     } finally {

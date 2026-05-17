@@ -1,4 +1,4 @@
-const express = require("express");
+const express = require("express");// Import Express framework to create a router for authentication routes
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const nodemailer = require("nodemailer");
@@ -6,9 +6,9 @@ const db = require("../config/db");
 const crypto = require("crypto");
 const router = express.Router();
 
-const JWT_SECRET = process.env.JWT_SECRET || "secretkey";
+const JWT_SECRET = process.env.JWT_SECRET || "secretkey";// Secret key for signing JWTs, default
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
-const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
+const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";// Base URL of the frontend application, used in password reset emails
 
 const mailer =
   process.env.SMTP_USER && process.env.SMTP_PASS && process.env.SMTP_HOST
@@ -22,8 +22,8 @@ const mailer =
       })
     : null;
 
-async function sendResetEmail(to, token) {
-  if (!mailer) return false;
+async function sendResetEmail(to, token) {// Helper function to send password reset emails. 
+  
   const link = `${FRONTEND_URL}/reset-password?token=${encodeURIComponent(token)}`;
   await mailer.sendMail({
     from: `"Fresh & Fit" <${process.env.SMTP_FROM || "no-reply@freshfit.local"}>`,
@@ -70,7 +70,7 @@ router.post("/register", async (req, res) => {
     if (existing.length > 0) {
       return res.status(409).json({ message: "Email already registered" });
     }
-
+   // hashpaassword before storing in the database for security reasons, using bcrypt with a salt rounds of 10
     const hashedPassword = await bcrypt.hash(password, 10);
 
     await db.query(
@@ -105,8 +105,15 @@ router.post("/login", async (req, res) => {
       return res.status(401).json({ message: "Invalid email or password" });
     }
 
+    // Block deactivated accounts (column may not exist on older schemas; treat undefined as active).
+    if (user.is_active === 0) {
+      return res.status(403).json({ message: "Account has been deactivated" });
+    }
+
+    const role = user.role || "customer";
+
     const token = jwt.sign(
-      { id: user.id, email: user.email },
+      { id: user.id, email: user.email, role },
       JWT_SECRET,
       { expiresIn: "1h" }
     );
@@ -119,6 +126,7 @@ router.post("/login", async (req, res) => {
         full_name: user.full_name,
         email: user.email,
         phone: user.phone,
+        role,
       },
     });
   } catch (err) {

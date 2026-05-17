@@ -1,8 +1,24 @@
 // Single API client for the Fresh&Fit backend.
-// Backend runs at http://localhost:5000 with CORS enabled.
+// API base resolution order:
+//   1. VITE_API_BASE if set in env (explicit override)
+//   2. http://localhost:5000/api when the app itself is served from localhost
+//   3. https://fresh-fit-backend.onrender.com/api (deployed Vercel build)
+// This means the same build works both locally and on the public URL.
 // Token + current user are stored in localStorage.
 
-const API_BASE = "http://localhost:5000/api";
+const PROD_API = "https://fresh-fit-backend.onrender.com/api";
+const LOCAL_API = "http://localhost:5000/api";
+
+const resolveApiBase = () => {
+  if (import.meta.env.VITE_API_BASE) return import.meta.env.VITE_API_BASE;
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") return LOCAL_API;
+  }
+  return PROD_API;
+};
+
+const API_BASE = resolveApiBase();
 
 // ---------- auth state ----------
 const TOKEN_KEY = "freshfit_token";
@@ -27,6 +43,8 @@ export const clearAuth = () => {
 };
 
 // ---------- core fetcher ----------
+const DEFAULT_TIMEOUT_MS = 10000;
+
 const request = async (path, { method = "GET", body, auth = false } = {}) => {
   const headers = { "Content-Type": "application/json" };
   if (auth) {
@@ -34,18 +52,27 @@ const request = async (path, { method = "GET", body, auth = false } = {}) => {
     if (token) headers.Authorization = `Bearer ${token}`;
   }
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
+
   let res;
   try {
     res = await fetch(`${API_BASE}${path}`, {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
     });
-  } catch {
+  } catch (err) {
+    clearTimeout(timeoutId);
+    if (err.name === "AbortError") {
+      throw new Error("Request timed out. Please try again.");
+    }
     throw new Error(
       "Cannot reach the server. Make sure the backend is running on port 5000."
     );
   }
+  clearTimeout(timeoutId);
 
   // 401 / 403 → kick the user back to login
   if (res.status === 401 || res.status === 403) {
@@ -323,3 +350,61 @@ export const apiCancelCateringRequest = (id, reason) =>
 
 export const apiGetCateringHistory = (id) =>
   request(`/catering/${id}/history`, { auth: true });
+
+// ---------- ADMIN ----------
+export const apiAdminGetStats = () => request("/admin/stats", { auth: true });
+
+// MENU
+export const apiAdminGetMenu = () => request("/admin/menu", { auth: true });
+export const apiAdminCreateMenuItem = (payload) =>
+  request("/admin/menu", { method: "POST", auth: true, body: payload });
+export const apiAdminUpdateMenuItem = (id, payload) =>
+  request(`/admin/menu/${id}`, { method: "PUT", auth: true, body: payload });
+export const apiAdminDeleteMenuItem = (id) =>
+  request(`/admin/menu/${id}`, { method: "DELETE", auth: true });
+export const apiAdminToggleMenuItem = (id) =>
+  request(`/admin/menu/${id}/toggle`, { method: "PUT", auth: true });
+
+// ORDERS
+export const apiAdminGetOrders = () => request("/admin/orders", { auth: true });
+export const apiAdminUpdateOrderStatus = (id, status) =>
+  request(`/admin/orders/${id}/status`, {
+    method: "PUT",
+    auth: true,
+    body: { status },
+  });
+
+// CATERING
+export const apiAdminGetCatering = () =>
+  request("/admin/catering", { auth: true });
+export const apiAdminUpdateCateringStatus = (id, payload) =>
+  request(`/admin/catering/${id}/status`, {
+    method: "PUT",
+    auth: true,
+    body: payload,
+  });
+
+// SUBSCRIPTIONS
+export const apiAdminGetSubscriptions = () =>
+  request("/admin/subscriptions", { auth: true });
+export const apiAdminUpdateSubscriptionStatus = (id, status) =>
+  request(`/admin/subscriptions/${id}/status`, {
+    method: "PUT",
+    auth: true,
+    body: { status },
+  });
+
+// REVIEWS
+export const apiAdminGetReviews = (type) =>
+  request(`/admin/reviews${type ? `?type=${type}` : ""}`, { auth: true });
+export const apiAdminDeleteReview = (id) =>
+  request(`/admin/reviews/${id}`, { method: "DELETE", auth: true });
+
+// CORPORATE
+export const apiAdminGetCorporate = () =>
+  request("/admin/corporate", { auth: true });
+
+// USERS
+export const apiAdminGetUsers = () => request("/admin/users", { auth: true });
+export const apiAdminToggleUserStatus = (id) =>
+  request(`/admin/users/${id}/status`, { method: "PUT", auth: true });
